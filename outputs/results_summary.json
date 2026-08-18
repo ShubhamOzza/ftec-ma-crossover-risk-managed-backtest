@@ -1,0 +1,36 @@
+{
+  "project_name": "Dual_Moving_Average_Crossover_Risk_Managed_Backtest_TQQQ_SQQQ",
+  "risk_management_parameters": {
+    "take_profit_pct": 0.15,
+    "stop_loss_pct": -0.08,
+    "max_holding_period_trading_days": 10
+  },
+  "selected_signal_for_q1_q2": {
+    "ticker": "TQQQ",
+    "signal_date": "2025-01-10"
+  },
+  "q3_total_return_2025_pct": -4.3349,
+  "q4_monthly_sharpe_ratio": -0.2296,
+  "q5_expected_monthly_return_pct": -0.3574,
+  "q6_daily_return_std_pct": 0.6075,
+  "q7_prob_monthly_loss_gt_10pct_bootstrap": 0.0001,
+  "q7_prob_monthly_loss_gt_10pct_normal_crosscheck": 0.0,
+  "n_buy_signals_2025": 30,
+  "n_trades_executed_2025": 30,
+  "starting_portfolio_value": 1000.0,
+  "ending_portfolio_value_2025_12_31": 956.65,
+  "monthly_returns_2025": {
+    "2025-01-31": -0.003726,
+    "2025-02-28": 0.007119,
+    "2025-03-31": 0.017921,
+    "2025-04-30": 0.000277,
+    "2025-05-31": 0.011417,
+    "2025-06-30": -0.009405,
+    "2025-07-31": 0.003346,
+    "2025-08-31": -0.034697,
+    "2025-09-30": 0.012366,
+    "2025-10-31": -0.020381,
+    "2025-11-30": -0.007985,
+    "2025-12-31": -0.019142
+  }
+}
