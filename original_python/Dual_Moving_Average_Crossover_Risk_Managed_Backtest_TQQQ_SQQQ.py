@@ -3,7 +3,7 @@ Dual Moving Average Crossover Risk Managed Backtest - TQQQ / SQQQ
 ====================================================================
 
 FTEC Assignment 2 (Prompt Engineering, Strategy Back-Testing)
-Author: Shubham Ozha
+Author: Shubham Oza
 Course: UT Dallas Fintech
 
 STRATEGY SUMMARY

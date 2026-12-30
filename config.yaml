@@ -1,0 +1,104 @@
+# Does a 5/9-day moving-average crossover on TQQQ and SQQQ make money once each trade has an exit? (FTEC Assignment 2)
+#
+# Two kinds of settings live here.
+# 1. The homework's inputs (the two ETFs, 2025, the 5/9 crossover on closes, $1,000 with $200 per signal) and my
+#    first version's exits (take profit, stop loss, maximum holding period). The homework was already submitted, so
+#    these are recorded after submission. They are not pre-registered.
+# 2. The extension under `extension` and `claims`, written and committed before any of it was run.
+
+data:
+  source_prices: Yahoo Finance via yfinance (daily bars, auto_adjust=False; open, high, low and close are split-adjusted)
+  tickers: [TQQQ, SQQQ]
+  benchmark: QQQ             # the index both funds track, for the buy-and-hold baseline
+  fred_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=
+  fred_rate: DTB3            # 3-month Treasury bill, secondary market, percent a year
+  download_start: 2010-11-01 # TQQQ and SQQQ began trading in February 2010; the history check starts in 2011
+  download_end: 2026-01-05   # yfinance's end date is exclusive; the first version used the same end
+  refresh: false
+
+homework:
+  year: {start: 2025-01-01, end: 2025-12-31}
+  sma_short: 5               # "a 5-day and 9-day Moving Average crossover", on closing prices
+  sma_long: 9
+  initial_value: 1000
+  trade_size: 200            # "invest $200 at the start of the next trading day"; all remaining cash if less
+  entry: next day's open     # "at the start of the next trading day"
+  # my first version's exits, checked once a day on the close ("use closing prices to compute the value")
+  take_profit: 0.15
+  stop_loss: -0.08
+  max_hold_days: 10          # trading days, the entry day counts as day 1
+  window_days: 3             # "from 3 days before to 3 days after the signal"
+  monthly_loss_threshold: -0.10
+  trading_days_per_month: 21
+
+# the first version's choices, kept to reproduce it
+first_version:
+  selected_signal: {ticker: TQQQ, date: 2025-01-10}   # the first TQQQ signal of 2025 with a full +-3 day window
+  sharpe: mean over sample sd of the 12 monthly returns, risk-free 0
+  tail_probability: i.i.d. bootstrap of 21 daily returns, 20000 draws, seed 42
+
+# ---------------- pre-registered extension (written before running any of it) ----------------
+
+extension:
+  # Sharpe ratio as the course computes it (Sample Question 4): mean over the population standard deviation, no
+  # risk-free rate. Reported next to the first version's (sample sd) and the excess over the T-bill.
+  sharpe_ci_level: 0.95      # Lo (2002) standard error under i.i.d. returns, n = 12 months
+  risk_free: average of DTB3 over 2025; monthly rate = annual / 12, daily = annual / 252
+  baselines:
+    cash_in_tbills: the $1,000 earns the daily T-bill rate all year
+    rule_plus_tbill_on_cash: the rule, with idle cash earning the daily T-bill rate
+    hold_qqq: $1,000 in QQQ at the first open of 2025
+    hold_tqqq: $1,000 in TQQQ at the first open of 2025
+  random_entries:            # the same number of entries per fund as the rule, on random days, same exits and sizing
+    draws: 5000
+    seed: 20250102
+  whipsaw_days: 3            # a signal "reverses" if SMA5 is back at or below SMA9 within this many days
+  intraday_exits: take profit and stop loss checked against the day's high and low; a gap past the level fills at the open
+  tail:                      # P(monthly loss beyond the threshold), five ways
+    methods: [empirical_2025, normal_fit, iid_bootstrap, block_bootstrap, history_2011_2024]
+    draws: 20000
+    seed: 20251231
+    block_length: 21         # circular blocks of 21 trading days keep each month's day-to-day dependence
+  history: {first_year: 2011, last_year: 2024}   # each calendar year restarts at $1,000 with the brief's rules
+  parameter_grid:            # chosen on 2011-2024 by mean calendar-year return, then tested on 2025
+    take_profit: [0.05, 0.10, 0.15, 0.20, 0.30]
+    stop_loss: [-0.04, -0.08, -0.12, -0.20]
+    max_hold_days: [3, 5, 10, 20]
+
+# blind: false means my first version had already shown me the answer.
+claims:
+  c1_selected_signal_reverses:
+    text: in the first version's chosen instance (TQQQ, 2025-01-10), SMA5 is back below SMA9 on the next trading day
+    blind: false             # the first version's own table shows it, though its text says the opposite
+  c2_sqqq_trades_lose:
+    text: the SQQQ trades lose money in total in 2025 and the TQQQ trades make money
+    blind: false             # the first version printed the trade log
+  c3_below_tbills:
+    text: the rule ends 2025 below $1,000 held in T-bills
+    blind: true
+  c4_sharpe_ci_includes_zero:
+    text: the 95% confidence interval of the monthly Sharpe ratio (course form) includes zero
+    blind: false             # the first version printed the Sharpe ratio and n = 12
+  c5_inside_random_band:
+    text: the rule's 2025 ending value lies between the 5th and 95th percentiles of the random-entry baseline
+    blind: true
+  c6_history_tail_rare:
+    text: over 2011-2024, fewer than 1% of the rule's months lose more than 10%
+    max_share: 0.01
+    blind: true
+  c7_history_below_qqq:
+    text: the rule's calendar-year return is below buy-and-hold QQQ's in at least 10 of the 14 years 2011-2024
+    min_years: 10
+    blind: true
+  c8_tuned_does_not_win:
+    text: the exits chosen on 2011-2024 do not give a higher 2025 return than the first version's 15% / -8% / 10 days
+    blind: true
+  c9_intraday_exits_small:
+    text: checking the exits against the day's high and low changes the 2025 return by less than 2 percentage points
+    max_change: 0.02
+    blind: true
+
+checks:
+  first_version_tolerance: 1.0e-6   # my code on the first version's saved prices must reproduce its outputs
+figures: {dpi: 150}
+display: {random_rows: 5, random_seed: 7}

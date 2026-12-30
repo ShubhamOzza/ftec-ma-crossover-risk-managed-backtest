@@ -2,7 +2,7 @@
 
 **Course:** FTEC, UT Dallas
 **Assignment:** Assignment 2, Prompt Engineering and Strategy Back-Testing
-**Author:** Shubham Ozha
+**Author:** Shubham Oza
 **Submission date:** February 9, 2026 (assignment deadline)
 
 ---
