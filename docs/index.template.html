@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does a 5/9-day moving-average crossover on TQQQ and SQQQ make money once each trade has an exit?</title>
+<meta name="description" content="A 5/9-day moving-average crossover on TQQQ and SQQQ through 2025 with a take profit, stop loss and maximum hold: the brief's seven answers, T-bill and random-entry baselines, the chance of a 10% monthly loss five ways, the rule on every year from 2011, and exits chosen on past years and tested on 2025.">
+<!-- Generated from docs/index.template.html by tools/render.py. Every number comes from reports/results.json. -->
+<style>
+  :root { --ink: #191919; --ink2: #666666; --accent: #1d5fb0; --deep: #0f2f57; --card: #f3f6fa; --line: #dde3ea; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecf0; --ink2: #a8b2bd; --accent: #7fb2ee; --card: #18212b; --line: #2a3644; --bg: #0f151c; }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { font-family: Cambria, Georgia, serif; line-height: 1.2; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: #0f2f57; color: #fff; padding: 64px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 12px; }
+  .hero p.lead { font-size: 20px; color: #e3ecf7; max-width: 780px; margin: 0 0 26px; }
+  .hero .meta { color: #a9c4e6; font-size: 15px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #f47230; color: #191919; }
+  .btn.ghost { border: 1.5px solid #a9c4e6; color: #fff; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding: 12px 24px; font-size: 15px; white-space: nowrap; }
+  nav.toc a { text-decoration: none; color: var(--ink2); }
+  section { padding: 48px 0 8px; }
+  section h2 { font-size: 30px; margin: 0 0 8px; }
+  p.sub { color: var(--ink2); max-width: 800px; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 24px 0; }
+  .stat { background: var(--card); border-radius: 12px; padding: 20px; }
+  .stat .n { font-family: Cambria, Georgia, serif; font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat .l { font-weight: 700; }
+  .stat .s { color: var(--ink2); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+  th { text-align: left; background: #0f2f57; color: #fff; padding: 9px 11px; font-weight: 600; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 8px; }
+  .note { background: var(--card); border-left: 4px solid #f47230; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  code { font-size: 15px; }
+  footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Does a 5/9-day moving-average crossover on TQQQ and SQQQ make money once each trade has an exit?</h1>
+    <p class="lead">$1,000, $200 at the next open after each crossover, a {{config.homework.take_profit:+.0%}} take
+      profit, a {{config.homework.stop_loss:+.0%}} stop and a {{config.homework.max_hold_days}}-day hold, through 2025.
+      A FinTech homework, rebuilt from my first Python version with baselines, a history from
+      {{results.history.first_year}} and a test of the exits.</p>
+    <div class="btns">
+      <a class="btn primary" href="#results">See the results</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-ma-crossover-risk-managed-backtest">Code on GitHub</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-ma-crossover-risk-managed-backtest/blob/main/notebooks/MA_Crossover_TQQQ_SQQQ.ipynb">Read the notebook</a>
+    </div>
+    <div class="meta">Shubham Oza · MS FinTech, UT Dallas · data: Yahoo Finance and FRED</div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#results">Results</a><a href="#signal">The signal</a><a href="#backtest">2025</a>
+  <a href="#tail">Monthly losses</a><a href="#baselines">Baselines</a><a href="#history">2011-2024</a>
+  <a href="#exits">Exits</a><a href="#claims">Claims</a><a href="#limits">Limits</a>
+</div></nav>
+<main class="wrap">
+<section id="results">
+  <h2>Below T-bills, and no better than random days</h2>
+  <p class="sub">The rule ends 2025 at ${{results.backtest.ending_value:,.2f}}. SQQQ trades lost
+    ${{results.backtest.by_ticker.SQQQ.loss:,.2f}} and TQQQ trades made ${{results.backtest.by_ticker.TQQQ.pnl:,.2f}}.
+    On average only {{results.backtest.mean_invested_share:.0%}} of the money was invested.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">{{results.backtest.total_return:.1%}}</div><div class="l">total return, 2025</div><div class="s">from $1,000 to ${{results.backtest.ending_value:,.2f}}; T-bills ${{results.baselines.tbills:,.2f}}, QQQ held ${{results.baselines.hold.QQQ:,.2f}}</div></div>
+    <div class="stat"><div class="n">{{results.random_entries.share_below_rule:.0%}}</div><div class="l">of random-entry paths below the rule</div><div class="s">{{results.random_entries.draws:,}} paths with the same exits and number of trades</div></div>
+    <div class="stat"><div class="n">{{results.history.n_years_below_qqq}} of {{results.history.n_years}}</div><div class="l">years the rule trails QQQ</div><div class="s">{{results.history.first_year}}-{{results.history.last_year}}; it loses money in {{results.history.n_years_losing}}</div></div>
+  </div>
+  <div class="scroll">{{htmltable:answers}}</div>
+</section>
+<section id="signal">
+  <h2>The chosen signal reverses the next day</h2>
+  <p class="sub">On {{results.signal_window.date}} the 5-day average is {{results.signal_window.gap_day0:.3f}} dollars
+    above the 9-day one; a day later it is {{results.signal_window.gap_day1_abs:.3f}} below. Only
+    {{results.whipsaw.share_reverse:.0%}} of 2025's {{results.whipsaw.n_signals}} signals reverse within
+    {{results.whipsaw.days}} days, so this one is unusual.</p>
+  <figure><img src="figures/fig1_signal_window.png" alt="The 5-day and 9-day moving averages of TQQQ from three days before to three days after the signal"></figure>
+  <div class="scroll">{{htmltable:signal_window}}</div>
+</section>
+<section id="backtest">
+  <h2>2025, day by day</h2>
+  <p class="sub">{{results.backtest.n_trades}} trades: {{results.backtest.exit_reasons.max_holding_period}} at the
+    maximum hold, {{results.backtest.exit_reasons.stop_loss}} at the stop, {{results.backtest.exit_reasons.take_profit}}
+    at the take profit. The monthly Sharpe ratio is {{results.backtest.sharpe_course:.3f}} (95% interval
+    {{results.backtest.sharpe_course_ci.low:.2f}} to {{results.backtest.sharpe_course_ci.high:.2f}}).</p>
+  <div class="scroll">{{htmltable:by_ticker}}</div>
+  <figure><img src="figures/fig2_portfolio_value.png" alt="The rule's portfolio value through 2025 against T-bills and QQQ held"></figure>
+  <figure><img src="figures/fig3_trades.png" alt="The return of each 2025 trade, coloured by fund"></figure>
+</section>
+<section id="tail">
+  <h2>A 10% monthly loss: five ways</h2>
+  <p class="sub">None of the rule's {{results.history.n_months}} months from {{results.history.first_year}} to
+    {{results.history.last_year}} loses 10%; the worst returned {{results.history.worst_month:.1%}}. A full stop
+    costs a ${{config.homework.trade_size}} lot ${{results.history.loss_per_stop:.0f}}, so a 10% month needs about
+    {{results.history.stops_for_threshold:.0f}} of them.</p>
+  <div class="scroll">{{htmltable:tail}}</div>
+  <figure><img src="figures/fig5_monthly_returns.png" alt="Histogram of the rule's monthly returns 2011-2024 with 2025's months and the -10% line"></figure>
+</section>
+<section id="baselines">
+  <h2>What else the $1,000 could have done</h2>
+  <p class="sub">The random-entry paths give each fund the rule's number of entries on random days, with the same
+    exits. Their 5th to 95th percentile runs from ${{results.random_entries.p05:,.0f}} to
+    ${{results.random_entries.p95:,.0f}}.</p>
+  <div class="scroll">{{htmltable:baselines}}</div>
+  <figure><img src="figures/fig4_random_entries.png" alt="Histogram of random-entry ending values with the rule and T-bills marked"></figure>
+</section>
+<section id="history">
+  <h2>The same rule, every year from {{results.history.first_year}}</h2>
+  <p class="sub">Median year {{results.history.median_rule:+.1%}} for the rule and {{results.history.median_qqq:+.1%}}
+    for QQQ. The only year the rule beats QQQ is {{results.history.years_rule_above_qqq.0}}.</p>
+  <figure><img src="figures/fig6_history.png" alt="The rule's calendar-year return against QQQ held, 2011 to 2025"></figure>
+  <div class="scroll">{{htmltable:history}}</div>
+</section>
+<section id="exits">
+  <h2>Exits chosen on the past, tested on 2025</h2>
+  <p class="sub">The best of {{results.grid.n}} settings on {{results.history.first_year}}-{{results.history.last_year}}
+    ({{results.grid.chosen.tp:+.0%}}, {{results.grid.chosen.sl:+.0%}}, {{results.grid.chosen.hold}} days) earns
+    {{results.grid.chosen_2025:+.1%}} in 2025, against {{results.grid.base_2025:+.1%}} for the first version's exits and
+    {{results.baselines.tbills_return:+.1%}} for T-bills. Wider stops do better in training.</p>
+  <div class="scroll">{{htmltable:grid_top}}</div>
+  <figure><img src="figures/fig7_exit_grid.png" alt="Each exit setting's training mean against its 2025 return"></figure>
+</section>
+<section id="claims">
+  <h2>Claims written down first</h2>
+  <p class="sub">{{results.n_claims_hold}} of {{results.n_claims}} hold, {{results.n_blind_hold}} of the
+    {{results.n_blind}} blind ones. "Blind" means my first version had not already shown me the answer.</p>
+  <div class="scroll">{{htmltable:claims}}</div>
+</section>
+<section id="limits">
+  <h2>Limits</h2>
+  <p class="sub">Twelve months make every monthly statistic noisy, and the exit test is one year. Fills at the exact
+    open and exits at the exact close are optimistic, with no costs. The history restarts at $1,000 each January.</p>
+</section>
+<section id="references">
+  <h2>References</h2>
+  <p class="sub">Brock, Lakonishok and LeBaron (1992), Journal of Finance 47(5). Cheng and Madhavan (2009), Journal of
+    Investment Management 7(4). Lo (2002), Financial Analysts Journal 58(4). Politis and Romano (1992), Exploring the
+    Limits of Bootstrap. The full list is in the notebook.</p>
+</section>
+</main>
+<footer><div class="wrap">Every number on this page is rendered from reports/results.json. Shubham Oza, MS FinTech, UT Dallas.</div></footer>
+</body>
+</html>

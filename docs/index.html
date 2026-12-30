@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does a 5/9-day moving-average crossover on TQQQ and SQQQ make money once each trade has an exit?</title>
+<meta name="description" content="A 5/9-day moving-average crossover on TQQQ and SQQQ through 2025 with a take profit, stop loss and maximum hold: the brief's seven answers, T-bill and random-entry baselines, the chance of a 10% monthly loss five ways, the rule on every year from 2011, and exits chosen on past years and tested on 2025.">
+<!-- Generated from docs/index.template.html by tools/render.py. Every number comes from reports/results.json. -->
+<style>
+  :root { --ink: #191919; --ink2: #666666; --accent: #1d5fb0; --deep: #0f2f57; --card: #f3f6fa; --line: #dde3ea; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecf0; --ink2: #a8b2bd; --accent: #7fb2ee; --card: #18212b; --line: #2a3644; --bg: #0f151c; }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { font-family: Cambria, Georgia, serif; line-height: 1.2; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: #0f2f57; color: #fff; padding: 64px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 12px; }
+  .hero p.lead { font-size: 20px; color: #e3ecf7; max-width: 780px; margin: 0 0 26px; }
+  .hero .meta { color: #a9c4e6; font-size: 15px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #f47230; color: #191919; }
+  .btn.ghost { border: 1.5px solid #a9c4e6; color: #fff; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding: 12px 24px; font-size: 15px; white-space: nowrap; }
+  nav.toc a { text-decoration: none; color: var(--ink2); }
+  section { padding: 48px 0 8px; }
+  section h2 { font-size: 30px; margin: 0 0 8px; }
+  p.sub { color: var(--ink2); max-width: 800px; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 24px 0; }
+  .stat { background: var(--card); border-radius: 12px; padding: 20px; }
+  .stat .n { font-family: Cambria, Georgia, serif; font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat .l { font-weight: 700; }
+  .stat .s { color: var(--ink2); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+  th { text-align: left; background: #0f2f57; color: #fff; padding: 9px 11px; font-weight: 600; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 8px; }
+  .note { background: var(--card); border-left: 4px solid #f47230; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  code { font-size: 15px; }
+  footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Does a 5/9-day moving-average crossover on TQQQ and SQQQ make money once each trade has an exit?</h1>
+    <p class="lead">$1,000, $200 at the next open after each crossover, a +15% take
+      profit, a -8% stop and a 10-day hold, through 2025.
+      A FinTech homework, rebuilt from my first Python version with baselines, a history from
+      2011 and a test of the exits.</p>
+    <div class="btns">
+      <a class="btn primary" href="#results">See the results</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-ma-crossover-risk-managed-backtest">Code on GitHub</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-ma-crossover-risk-managed-backtest/blob/main/notebooks/MA_Crossover_TQQQ_SQQQ.ipynb">Read the notebook</a>
+    </div>
+    <div class="meta">Shubham Oza · MS FinTech, UT Dallas · data: Yahoo Finance and FRED</div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#results">Results</a><a href="#signal">The signal</a><a href="#backtest">2025</a>
+  <a href="#tail">Monthly losses</a><a href="#baselines">Baselines</a><a href="#history">2011-2024</a>
+  <a href="#exits">Exits</a><a href="#claims">Claims</a><a href="#limits">Limits</a>
+</div></nav>
+<main class="wrap">
+<section id="results">
+  <h2>Below T-bills, and no better than random days</h2>
+  <p class="sub">The rule ends 2025 at $956.65. SQQQ trades lost
+    $63.40 and TQQQ trades made $20.06.
+    On average only 17% of the money was invested.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">-4.3%</div><div class="l">total return, 2025</div><div class="s">from $1,000 to $956.65; T-bills $1,041.15, QQQ held $1,194.46</div></div>
+    <div class="stat"><div class="n">42%</div><div class="l">of random-entry paths below the rule</div><div class="s">5,000 paths with the same exits and number of trades</div></div>
+    <div class="stat"><div class="n">13 of 14</div><div class="l">years the rule trails QQQ</div><div class="s">2011-2024; it loses money in 9</div></div>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody><tr><td>Take profit, stop loss, maximum holding period</td><td>+15%, -8%, 10 trading days (checked on each close)</td></tr><tr><td>1-2. Chosen signal</td><td>TQQQ on 2025-01-10 (table and figure below)</td></tr><tr><td>3. Total return, 2025</td><td>-4.33% ($956.65 from $1,000)</td></tr><tr><td>4. Monthly Sharpe ratio</td><td>-0.240 (course form); -0.230 with the sample sd; -0.447 over the T-bill</td></tr><tr><td>5. Expected monthly return</td><td>-0.36% (standard error 0.45%)</td></tr><tr><td>6. Standard deviation of daily returns</td><td>0.61%</td></tr><tr><td>7. P(monthly loss &gt; 10%)</td><td>0 of 168 months in 2011-2024; 0.00% by 21-day blocks of 2025</td></tr></tbody></table></div>
+</section>
+<section id="signal">
+  <h2>The chosen signal reverses the next day</h2>
+  <p class="sub">On 2025-01-10 the 5-day average is 0.051 dollars
+    above the 9-day one; a day later it is 0.107 below. Only
+    13% of 2025's 30 signals reverse within
+    3 days, so this one is unusual.</p>
+  <figure><img src="figures/fig1_signal_window.png" alt="The 5-day and 9-day moving averages of TQQQ from three days before to three days after the signal"></figure>
+  <div class="scroll"><table><thead><tr><th>Date</th><th>Day</th><th>Close</th><th>SMA5</th><th>SMA9</th><th>SMA5 - SMA9</th></tr></thead><tbody><tr><td>2025-01-06</td><td>-3</td><td>42.605</td><td>40.663</td><td>41.836</td><td>-1.173</td></tr><tr><td>2025-01-07</td><td>-2</td><td>40.310</td><td>40.599</td><td>41.589</td><td>-0.990</td></tr><tr><td>2025-01-08</td><td>-1</td><td>40.340</td><td>40.754</td><td>41.158</td><td>-0.404</td></tr><tr><td>2025-01-10</td><td>+0</td><td>38.415</td><td>40.574</td><td>40.523</td><td>+0.051</td></tr><tr><td>2025-01-13</td><td>+1</td><td>38.015</td><td>39.937</td><td>40.044</td><td>-0.107</td></tr><tr><td>2025-01-14</td><td>+2</td><td>37.880</td><td>38.992</td><td>39.738</td><td>-0.746</td></tr><tr><td>2025-01-15</td><td>+3</td><td>40.440</td><td>39.018</td><td>39.836</td><td>-0.818</td></tr></tbody></table></div>
+</section>
+<section id="backtest">
+  <h2>2025, day by day</h2>
+  <p class="sub">30 trades: 16 at the
+    maximum hold, 10 at the stop, 3
+    at the take profit. The monthly Sharpe ratio is -0.240 (95% interval
+    -0.81 to 0.33).</p>
+  <div class="scroll"><table><thead><tr><th>Fund</th><th>Trades</th><th>Total P&amp;L</th><th>Win rate</th><th>Mean return per trade</th><th>Take profits</th></tr></thead><tbody><tr><td>TQQQ</td><td>15</td><td>+$20.06</td><td>53%</td><td>+0.7%</td><td>1</td></tr><tr><td>SQQQ</td><td>15</td><td>-$63.40</td><td>20%</td><td>-2.1%</td><td>2</td></tr></tbody></table></div>
+  <figure><img src="figures/fig2_portfolio_value.png" alt="The rule's portfolio value through 2025 against T-bills and QQQ held"></figure>
+  <figure><img src="figures/fig3_trades.png" alt="The return of each 2025 trade, coloured by fund"></figure>
+</section>
+<section id="tail">
+  <h2>A 10% monthly loss: five ways</h2>
+  <p class="sub">None of the rule's 168 months from 2011 to
+    2024 loses 10%; the worst returned -7.6%. A full stop
+    costs a $200 lot $16, so a 10% month needs about
+    6 of them.</p>
+  <div class="scroll"><table><thead><tr><th>Method</th><th>P(month &lt; -10%)</th><th>Note</th></tr></thead><tbody><tr><td>2025&#x27;s 12 months</td><td>0 of 12</td><td>worst month -3.5%</td></tr><tr><td>Normal fit to 2025&#x27;s months</td><td>2.9e-10</td><td>monthly sd 1.56%</td></tr><tr><td>i.i.d. bootstrap of 2025&#x27;s days</td><td>0.0001</td><td>implied monthly sd 2.76%; 20,000 draws</td></tr><tr><td>21-day blocks of 2025&#x27;s days</td><td>0.0000</td><td>monthly sd 2.03%; worst 21 days -3.7%</td></tr><tr><td>The rule&#x27;s months, 2011-2024</td><td>0 of 168</td><td>worst month -7.6% (2016-02)</td></tr></tbody></table></div>
+  <figure><img src="figures/fig5_monthly_returns.png" alt="Histogram of the rule's monthly returns 2011-2024 with 2025's months and the -10% line"></figure>
+</section>
+<section id="baselines">
+  <h2>What else the $1,000 could have done</h2>
+  <p class="sub">The random-entry paths give each fund the rule's number of entries on random days, with the same
+    exits. Their 5th to 95th percentile runs from $812 to
+    $1,159.</p>
+  <div class="scroll"><table><thead><tr><th>Strategy, 2025</th><th>Ending value</th><th>Return</th></tr></thead><tbody><tr><td>The rule, exits on the close</td><td>$956.65</td><td>-4.3%</td></tr><tr><td>The rule, exits on the day&#x27;s high and low</td><td>$949.15</td><td>-5.1%</td></tr><tr><td>The rule, idle cash in T-bills</td><td>$991.09</td><td>-0.9%</td></tr><tr><td>$1,000 in T-bills</td><td>$1,041.15</td><td>+4.1%</td></tr><tr><td>QQQ held</td><td>$1,194.46</td><td>+19.4%</td></tr><tr><td>TQQQ held</td><td>$1,309.16</td><td>+30.9%</td></tr><tr><td>SQQQ held</td><td>$448.01</td><td>-55.2%</td></tr><tr><td>Random entries, median of 5,000</td><td>$977.84</td><td>-2.2%</td></tr></tbody></table></div>
+  <figure><img src="figures/fig4_random_entries.png" alt="Histogram of random-entry ending values with the rule and T-bills marked"></figure>
+</section>
+<section id="history">
+  <h2>The same rule, every year from 2011</h2>
+  <p class="sub">Median year -2.9% for the rule and +22.0%
+    for QQQ. The only year the rule beats QQQ is 2022.</p>
+  <figure><img src="figures/fig6_history.png" alt="The rule's calendar-year return against QQQ held, 2011 to 2025"></figure>
+  <div class="scroll"><table><thead><tr><th>Year</th><th>The rule</th><th>QQQ held</th><th>T-bills</th><th>Trades</th><th>Worst month</th></tr></thead><tbody><tr><td>2011</td><td>-8.5%</td><td>+1.6%</td><td>+0.1%</td><td>35</td><td>-3.7%</td></tr><tr><td>2012</td><td>-13.3%</td><td>+14.4%</td><td>+0.1%</td><td>29</td><td>-7.1%</td></tr><tr><td>2013</td><td>-3.2%</td><td>+31.8%</td><td>+0.1%</td><td>37</td><td>-4.3%</td></tr><tr><td>2014</td><td>-2.6%</td><td>+17.9%</td><td>+0.0%</td><td>28</td><td>-4.0%</td></tr><tr><td>2015</td><td>-8.2%</td><td>+7.8%</td><td>+0.1%</td><td>36</td><td>-4.0%</td></tr><tr><td>2016</td><td>-2.1%</td><td>+8.3%</td><td>+0.3%</td><td>28</td><td>-7.6%</td></tr><tr><td>2017</td><td>-5.7%</td><td>+30.6%</td><td>+0.9%</td><td>29</td><td>-1.3%</td></tr><tr><td>2018</td><td>-6.1%</td><td>-1.5%</td><td>+1.9%</td><td>30</td><td>-4.8%</td></tr><tr><td>2019</td><td>+8.2%</td><td>+40.8%</td><td>+2.1%</td><td>30</td><td>-1.0%</td></tr><tr><td>2020</td><td>+11.2%</td><td>+46.3%</td><td>+0.4%</td><td>33</td><td>-3.2%</td></tr><tr><td>2021</td><td>-3.2%</td><td>+26.3%</td><td>+0.0%</td><td>27</td><td>-4.4%</td></tr><tr><td>2022</td><td>+9.8%</td><td>-33.3%</td><td>+2.0%</td><td>31</td><td>-3.9%</td></tr><tr><td>2023</td><td>+18.9%</td><td>+52.4%</td><td>+5.2%</td><td>27</td><td>-1.5%</td></tr><tr><td>2024</td><td>+0.5%</td><td>+26.0%</td><td>+5.1%</td><td>33</td><td>-3.8%</td></tr></tbody></table></div>
+</section>
+<section id="exits">
+  <h2>Exits chosen on the past, tested on 2025</h2>
+  <p class="sub">The best of 80 settings on 2011-2024
+    (+15%, -20%, 20 days) earns
+    +3.0% in 2025, against -4.3% for the first version's exits and
+    +4.1% for T-bills. Wider stops do better in training.</p>
+  <div class="scroll"><table><thead><tr><th>Take profit</th><th>Stop loss</th><th>Max hold</th><th>Mean year 2011-2024</th><th>2025</th></tr></thead><tbody><tr><td>+15%</td><td>-20%</td><td>20</td><td>+2.2%</td><td>+3.0%</td></tr><tr><td>+10%</td><td>-20%</td><td>20</td><td>+2.0%</td><td>+8.2%</td></tr><tr><td>+15%</td><td>-12%</td><td>20</td><td>+2.0%</td><td>+8.9%</td></tr><tr><td>+10%</td><td>-12%</td><td>20</td><td>+1.8%</td><td>+11.0%</td></tr><tr><td>+5%</td><td>-20%</td><td>5</td><td>+1.6%</td><td>+8.8%</td></tr><tr><td>+15%</td><td>-8%</td><td>10</td><td>-0.3%</td><td>-4.3%</td></tr></tbody></table></div>
+  <figure><img src="figures/fig7_exit_grid.png" alt="Each exit setting's training mean against its 2025 return"></figure>
+</section>
+<section id="claims">
+  <h2>Claims written down first</h2>
+  <p class="sub">8 of 9 hold, 5 of the
+    6 blind ones. "Blind" means my first version had not already shown me the answer.</p>
+  <div class="scroll"><table><thead><tr><th>Claim</th><th>Blind?</th><th>Result</th><th>Holds?</th></tr></thead><tbody><tr><td>in the first version&#x27;s chosen instance (TQQQ, 2025-01-10), SMA5 is back below SMA9 on the next trading day</td><td>no (seen in the first version)</td><td>gap +0.051 on the day, -0.107 the next</td><td>yes</td></tr><tr><td>the SQQQ trades lose money in total in 2025 and the TQQQ trades make money</td><td>no (seen in the first version)</td><td>SQQQ -$63.40, TQQQ +$20.06</td><td>yes</td></tr><tr><td>the rule ends 2025 below $1,000 held in T-bills</td><td>yes</td><td>$956.65 against $1,041.15</td><td>yes</td></tr><tr><td>the 95% confidence interval of the monthly Sharpe ratio (course form) includes zero</td><td>no (seen in the first version)</td><td>Sharpe -0.24, 95% CI -0.81 to 0.33</td><td>yes</td></tr><tr><td>the rule&#x27;s 2025 ending value lies between the 5th and 95th percentiles of the random-entry baseline</td><td>yes</td><td>$956.65 against a 5-95% band of $811.60 to $1,159.43</td><td>yes</td></tr><tr><td>over 2011-2024, fewer than 1% of the rule&#x27;s months lose more than 10%</td><td>yes</td><td>0 of 168 months</td><td>yes</td></tr><tr><td>the rule&#x27;s calendar-year return is below buy-and-hold QQQ&#x27;s in at least 10 of the 14 years 2011-2024</td><td>yes</td><td>13 of 14 years</td><td>yes</td></tr><tr><td>the exits chosen on 2011-2024 do not give a higher 2025 return than the first version&#x27;s 15% / -8% / 10 days</td><td>yes</td><td>tuned +3.0% against -4.3%</td><td>no</td></tr><tr><td>checking the exits against the day&#x27;s high and low changes the 2025 return by less than 2 percentage points</td><td>yes</td><td>-0.75 percentage points</td><td>yes</td></tr></tbody></table></div>
+</section>
+<section id="limits">
+  <h2>Limits</h2>
+  <p class="sub">Twelve months make every monthly statistic noisy, and the exit test is one year. Fills at the exact
+    open and exits at the exact close are optimistic, with no costs. The history restarts at $1,000 each January.</p>
+</section>
+<section id="references">
+  <h2>References</h2>
+  <p class="sub">Brock, Lakonishok and LeBaron (1992), Journal of Finance 47(5). Cheng and Madhavan (2009), Journal of
+    Investment Management 7(4). Lo (2002), Financial Analysts Journal 58(4). Politis and Romano (1992), Exploring the
+    Limits of Bootstrap. The full list is in the notebook.</p>
+</section>
+</main>
+<footer><div class="wrap">Every number on this page is rendered from reports/results.json. Shubham Oza, MS FinTech, UT Dallas.</div></footer>
+</body>
+</html>

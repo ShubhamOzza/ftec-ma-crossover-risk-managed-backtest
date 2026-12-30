@@ -1,0 +1,965 @@
+{
+ "snapshot": {
+  "source": "Yahoo Finance via yfinance (daily bars, auto_adjust=False; open, high, low and close are split-adjusted)",
+  "retrieved_utc": "2026-12-30T13:57:34+00:00",
+  "rf_source": "FRED series DTB3",
+  "rf_retrieved_utc": "2026-12-30T13:57:38+00:00"
+ },
+ "profile": {
+  "n_days": 3816,
+  "first_day": "2010-11-01",
+  "last_day": "2026-01-02",
+  "n_missing": 0,
+  "first_valid": {
+   "TQQQ": "2010-11-01",
+   "SQQQ": "2010-11-01",
+   "QQQ": "2010-11-01"
+  },
+  "n_high_below_low": 0,
+  "n_close_outside_range": 0,
+  "n_days_2025": 250,
+  "first_day_2025": "2025-01-02",
+  "last_day_2025": "2025-12-31"
+ },
+ "first_version_check": {
+  "mine": {
+   "ending_value": 956.6513955560054,
+   "total_return_pct": -4.334860444399469,
+   "monthly_sharpe": -0.2296351592906927,
+   "expected_monthly_pct": -0.35741910331219173,
+   "daily_sd_pct": 0.6074893236132235,
+   "n_trades": 30,
+   "tail_bootstrap": 5e-05,
+   "tail_normal": 2.910927086629188e-10
+  },
+  "saved": {
+   "ending_value": 956.65,
+   "total_return_pct": -4.3349,
+   "monthly_sharpe": -0.2296,
+   "expected_monthly_pct": -0.3574,
+   "daily_sd_pct": 0.6075,
+   "n_trades": 30,
+   "tail_bootstrap": 0.0001,
+   "tail_normal": 0.0
+  },
+  "max_value_gap": 3.410605131648481e-13,
+  "max_trade_pnl_gap": 5.3290705182007514e-14,
+  "max_price_gap_today": 0.0,
+  "n_days": 250,
+  "tolerance": 1e-06,
+  "passes": true,
+  "selected_signal": {
+   "ticker": "TQQQ",
+   "signal_date": "2025-01-10"
+  },
+  "tail_hits": 1,
+  "tail_draws": 20000
+ },
+ "backtest": {
+  "ending_value": 956.6513955560054,
+  "total_return": -0.04334860444399469,
+  "n_signals": {
+   "TQQQ": 15,
+   "SQQQ": 15
+  },
+  "n_trades": 30,
+  "n_trades_by_ticker": {
+   "TQQQ": 15,
+   "SQQQ": 15
+  },
+  "n_open_at_end": 1,
+  "exit_reasons": {
+   "max_holding_period": 16,
+   "stop_loss": 10,
+   "take_profit": 3,
+   "open_at_year_end": 1
+  },
+  "daily_sd": 0.006074893236132235,
+  "n_daily_returns": 249,
+  "monthly": {
+   "2025-01-31": -0.0037260643716064967,
+   "2025-02-28": 0.007118662113933638,
+   "2025-03-31": 0.017920639591686882,
+   "2025-04-30": 0.0002768092734048988,
+   "2025-05-31": 0.011417327908954888,
+   "2025-06-30": -0.00940519610998003,
+   "2025-07-31": 0.0033459485473830153,
+   "2025-08-31": -0.03469653845660403,
+   "2025-09-30": 0.012366489816302284,
+   "2025-10-31": -0.020380784684142728,
+   "2025-11-30": -0.00798537758752138,
+   "2025-12-31": -0.019142208439273944
+  },
+  "sharpe_course": -0.23984610152602245,
+  "sharpe_course_ci": {
+   "se": 0.2927972956683821,
+   "low": -0.8137182558067769,
+   "high": 0.33402605275473196
+  },
+  "sharpe_first_version_form": -0.2296351592906927,
+  "sharpe_excess": -0.44729404195293676,
+  "expected_monthly": {
+   "mean": -0.003574191033121917,
+   "se": 0.0044931276235792945,
+   "low": -0.013463498255017756,
+   "high": 0.006315116188773921,
+   "t": -0.795479526191304,
+   "p": 0.44316170657600124
+  },
+  "rf_annual": 0.04065341365461848,
+  "best_month": 0.017920639591686882,
+  "worst_month": -0.03469653845660403,
+  "worst_month_name": "August",
+  "best_month_name": "March",
+  "n_months_up": 6,
+  "n_months": 12,
+  "max_drawdown": -0.09546601765655005,
+  "mean_invested_share": 0.1729378400597966,
+  "max_invested_share": 0.6078558614607814,
+  "min_cash": 390.9008579077155,
+  "share_days_both_held": 0.176,
+  "share_days_any_held": 0.756,
+  "by_ticker": {
+   "TQQQ": {
+    "n": 15,
+    "pnl": 20.056309618891472,
+    "loss": -20.056309618891472,
+    "win_rate": 0.5333333333333333,
+    "mean_return": 0.006685436539630493
+   },
+   "SQQQ": {
+    "n": 15,
+    "pnl": -63.40491406288582,
+    "loss": 63.40491406288582,
+    "win_rate": 0.2,
+    "mean_return": -0.021134971354295276
+   }
+  },
+  "n_take_profit_by_ticker": {
+   "TQQQ": 1,
+   "SQQQ": 2
+  }
+ },
+ "signal_window": {
+  "ticker": "TQQQ",
+  "date": "2025-01-10",
+  "is_first_2025_signal": true,
+  "rows": [
+   {
+    "date": "2025-01-06",
+    "relative_day": -3,
+    "Close": 42.60499954223633,
+    "SMA_short": 40.6629997253418,
+    "SMA_long": 41.83555560641818,
+    "gap": -1.1725558810763843
+   },
+   {
+    "date": "2025-01-07",
+    "relative_day": -2,
+    "Close": 40.310001373291016,
+    "SMA_short": 40.59899978637695,
+    "SMA_long": 41.58888922797309,
+    "gap": -0.9898894415961408
+   },
+   {
+    "date": "2025-01-08",
+    "relative_day": -1,
+    "Close": 40.34000015258789,
+    "SMA_short": 40.75400009155273,
+    "SMA_long": 41.15777799818251,
+    "gap": -0.4037779066297773
+   },
+   {
+    "date": "2025-01-10",
+    "relative_day": 0,
+    "Close": 38.415000915527344,
+    "SMA_short": 40.57400054931641,
+    "SMA_long": 40.523333655463325,
+    "gap": 0.05066689385308365
+   },
+   {
+    "date": "2025-01-13",
+    "relative_day": 1,
+    "Close": 38.01499938964844,
+    "SMA_short": 39.9370002746582,
+    "SMA_long": 40.04388893975152,
+    "gap": -0.10688866509331518
+   },
+   {
+    "date": "2025-01-14",
+    "relative_day": 2,
+    "Close": 37.880001068115234,
+    "SMA_short": 38.992000579833984,
+    "SMA_long": 39.73833338419596,
+    "gap": -0.7463328043619768
+   },
+   {
+    "date": "2025-01-15",
+    "relative_day": 3,
+    "Close": 40.43999862670898,
+    "SMA_short": 39.01800003051757,
+    "SMA_long": 39.83555560641818,
+    "gap": -0.817555575900613
+   }
+  ],
+  "gap_day0": 0.05066689385308365,
+  "gap_day1": -0.10688866509331518,
+  "gap_day1_abs": 0.10688866509331518,
+  "reverses_next_day": true,
+  "n_days_above_after": 0
+ },
+ "whipsaw": {
+  "days": 3,
+  "n_signals": 30,
+  "n_reverse": 4,
+  "share_reverse": 0.13333333333333333,
+  "share_reverse_next_day": 0.03333333333333333,
+  "by_ticker": {
+   "TQQQ": {
+    "n": 15,
+    "share": 0.13333333333333333
+   },
+   "SQQQ": {
+    "n": 15,
+    "share": 0.13333333333333333
+   }
+  }
+ },
+ "tail": {
+  "threshold": -0.1,
+  "empirical_2025": 0.0,
+  "n_months_2025_below": 0,
+  "normal_fit": 2.910927086629188e-10,
+  "iid_bootstrap": 0.0001,
+  "block_bootstrap": 0.0,
+  "iid_sd": 0.027619151128723582,
+  "block_sd": 0.02025345443588826,
+  "monthly_sd": 0.015564650657861093,
+  "iid_implied_monthly_sd": 0.027838658093351207,
+  "worst_21_day": -0.037045363984471,
+  "worst_21_day_end": "2025-08-28",
+  "daily_autocorr_1": -0.05509190805801842,
+  "iid_p01": -0.06433667291797127,
+  "block_p01": -0.036808411590672496
+ },
+ "baselines": {
+  "tbills": 1041.1517108723679,
+  "rule_plus_tbill": 991.09002614692,
+  "hold": {
+   "QQQ": 1194.458510867949,
+   "TQQQ": 1309.1631641771987,
+   "SQQQ": 448.0052500615241
+  },
+  "intraday_exits": 949.1522975924854,
+  "intraday_exit_reasons": {
+   "stop_loss": 14,
+   "max_holding_period": 11,
+   "take_profit": 4,
+   "open_at_year_end": 1
+  },
+  "intraday_minus_close": -0.007499097963519944,
+  "tbills_gain": 41.15171087236786,
+  "tbills_return": 0.0411517108723678,
+  "tbills_minus_rule": 84.5003153163625,
+  "sqqq_lost_over_half": true
+ },
+ "random_entries": {
+  "draws": 5000,
+  "p05": 811.6000276274355,
+  "p50": 977.8380523111005,
+  "p95": 1159.428522936342,
+  "mean": 979.8078494869761,
+  "share_below_rule": 0.421,
+  "share_below_initial": 0.5778,
+  "share_below_tbills": 0.7246
+ },
+ "history": {
+  "by_year": {
+   "2011": {
+    "rule": -0.08485869128369516,
+    "qqq": 0.015644907972599098,
+    "tbills": 0.000528539073609835,
+    "n_trades": 35,
+    "worst_month": -0.03676858208358891
+   },
+   "2012": {
+    "rule": -0.13262979244490258,
+    "qqq": 0.14443854204964746,
+    "tbills": 0.0008694238385333897,
+    "n_trades": 29,
+    "worst_month": -0.07097433368168116
+   },
+   "2013": {
+    "rule": -0.031702795320659005,
+    "qqq": 0.31814767959745893,
+    "tbills": 0.000570962290524335,
+    "n_trades": 37,
+    "worst_month": -0.043380936234670875
+   },
+   "2014": {
+    "rule": -0.02564671120152273,
+    "qqq": 0.1793260582636491,
+    "tbills": 0.0003272533232834274,
+    "n_trades": 28,
+    "worst_month": -0.039507142592066335
+   },
+   "2015": {
+    "rule": -0.08173556174984953,
+    "qqq": 0.0780647485288819,
+    "tbills": 0.0005204535769456342,
+    "n_trades": 36,
+    "worst_month": -0.039935950589709446
+   },
+   "2016": {
+    "rule": -0.021196180890696525,
+    "qqq": 0.08250348707603528,
+    "tbills": 0.0031661819716231054,
+    "n_trades": 28,
+    "worst_month": -0.07638647272556809
+   },
+   "2017": {
+    "rule": -0.057339488019145124,
+    "qqq": 0.30594448638219873,
+    "tbills": 0.00934737567933186,
+    "n_trades": 29,
+    "worst_month": -0.013170054771498574
+   },
+   "2018": {
+    "rule": -0.0612982733885199,
+    "qqq": -0.014690873068626709,
+    "tbills": 0.01947263979412539,
+    "n_trades": 30,
+    "worst_month": -0.04765181183969691
+   },
+   "2019": {
+    "rule": 0.08154265295867869,
+    "qqq": 0.4081064499330542,
+    "tbills": 0.020838099442409552,
+    "n_trades": 30,
+    "worst_month": -0.010375425227254098
+   },
+   "2020": {
+    "rule": 0.1117232651719724,
+    "qqq": 0.4633395483483711,
+    "tbills": 0.003567811859015224,
+    "n_trades": 33,
+    "worst_month": -0.03232087016631735
+   },
+   "2021": {
+    "rule": -0.03156035434617088,
+    "qqq": 0.2625750518811443,
+    "tbills": 0.00045030015573743754,
+    "n_trades": 27,
+    "worst_month": -0.04383984983308842
+   },
+   "2022": {
+    "rule": 0.09795578693997142,
+    "qqq": -0.33271518124329413,
+    "tbills": 0.02037135301317905,
+    "n_trades": 31,
+    "worst_month": -0.03909449527221809
+   },
+   "2023": {
+    "rule": 0.18920515978649277,
+    "qqq": 0.5243625472460172,
+    "tbills": 0.051587879910929946,
+    "n_trades": 27,
+    "worst_month": -0.015428825456769713
+   },
+   "2024": {
+    "rule": 0.0053228763227288756,
+    "qqq": 0.2596836575976431,
+    "tbills": 0.050951032631758375,
+    "n_trades": 33,
+    "worst_month": -0.038180527247757
+   }
+  },
+  "n_years": 14,
+  "first_year": 2011,
+  "last_year": 2024,
+  "n_months": 168,
+  "n_months_below": 0,
+  "share_months_below": 0.0,
+  "worst_month": -0.07638647272556809,
+  "worst_month_date": "2016-02",
+  "n_years_below_qqq": 13,
+  "n_years_below_tbills": 10,
+  "n_years_losing": 9,
+  "median_rule": -0.028603532773846807,
+  "median_qqq": 0.2195048579306461,
+  "mean_rule": -0.0030155791046655206,
+  "monthly_sd": 0.02428270266459141,
+  "share_months_below_5": 0.011904761904761904,
+  "mean_tbills": 0.013040664754357612,
+  "n_years_rule_above_qqq": 1,
+  "years_rule_above_qqq": [
+   "2022"
+  ],
+  "upper95_zero_events": 0.017857142857142856,
+  "stops_for_threshold": 6.25,
+  "loss_per_stop": 16.0,
+  "threshold_dollars": 100.0
+ },
+ "grid": {
+  "n": 80,
+  "chosen": {
+   "tp": 0.15,
+   "sl": -0.2,
+   "hold": 20
+  },
+  "chosen_in_sample_mean": 0.02203624579572927,
+  "chosen_2025": 0.02993893227546507,
+  "base_in_sample_mean": -0.0030155791046655206,
+  "base_in_sample_rank": 30,
+  "base_2025": -0.04334860444399469,
+  "n_positive_2025": 61,
+  "n_above_tbills_2025": 41,
+  "best_2025": 0.1325975097665646,
+  "worst_2025": -0.07858242245840497,
+  "spearman_in_vs_2025": 0.6158441751246162,
+  "n_positive_in_sample": 21,
+  "chosen_below_tbills_2025": true,
+  "chosen_minus_base_2025": 0.07328753671945976,
+  "chosen_in_sample_minus_tbills": 0.008995581041371659,
+  "mean_by_sl": {
+   "sl_20": -0.0014961978170005626,
+   "sl_12": -0.004027159379446826,
+   "sl_8": -0.004461712968420651,
+   "sl_4": -0.03618246780388794
+  },
+  "mean_by_tp": {
+   "tp_5": 0.0010449727680649163,
+   "tp_10": -0.005059238665632132,
+   "tp_15": -0.006445010721365723,
+   "tp_20": -0.021095403045493632,
+   "tp_30": -0.02615474279651841
+  },
+  "mean_by_hold": {
+   "hold_3": -0.01059226694721826,
+   "hold_5": -0.010628188904439378,
+   "hold_10": -0.015851413138574237,
+   "hold_20": -0.009095668978524108
+  },
+  "top10_hold_20": 7,
+  "top10_sl_wide": 7
+ },
+ "claims": {
+  "c1_selected_signal_reverses": {
+   "holds": true,
+   "value": "gap +0.051 on the day, -0.107 the next",
+   "text": "in the first version's chosen instance (TQQQ, 2025-01-10), SMA5 is back below SMA9 on the next trading day",
+   "blind": false
+  },
+  "c2_sqqq_trades_lose": {
+   "holds": true,
+   "value": "SQQQ -$63.40, TQQQ +$20.06",
+   "text": "the SQQQ trades lose money in total in 2025 and the TQQQ trades make money",
+   "blind": false
+  },
+  "c3_below_tbills": {
+   "holds": true,
+   "value": "$956.65 against $1,041.15",
+   "text": "the rule ends 2025 below $1,000 held in T-bills",
+   "blind": true
+  },
+  "c4_sharpe_ci_includes_zero": {
+   "holds": true,
+   "value": "Sharpe -0.24, 95% CI -0.81 to 0.33",
+   "text": "the 95% confidence interval of the monthly Sharpe ratio (course form) includes zero",
+   "blind": false
+  },
+  "c5_inside_random_band": {
+   "holds": true,
+   "value": "$956.65 against a 5-95% band of $811.60 to $1,159.43",
+   "text": "the rule's 2025 ending value lies between the 5th and 95th percentiles of the random-entry baseline",
+   "blind": true
+  },
+  "c6_history_tail_rare": {
+   "holds": true,
+   "value": "0 of 168 months",
+   "text": "over 2011-2024, fewer than 1% of the rule's months lose more than 10%",
+   "blind": true
+  },
+  "c7_history_below_qqq": {
+   "holds": true,
+   "value": "13 of 14 years",
+   "text": "the rule's calendar-year return is below buy-and-hold QQQ's in at least 10 of the 14 years 2011-2024",
+   "blind": true
+  },
+  "c8_tuned_does_not_win": {
+   "holds": false,
+   "value": "tuned +3.0% against -4.3%",
+   "text": "the exits chosen on 2011-2024 do not give a higher 2025 return than the first version's 15% / -8% / 10 days",
+   "blind": true
+  },
+  "c9_intraday_exits_small": {
+   "holds": true,
+   "value": "-0.75 percentage points",
+   "text": "checking the exits against the day's high and low changes the 2025 return by less than 2 percentage points",
+   "blind": true
+  }
+ },
+ "n_claims": 9,
+ "n_claims_hold": 8,
+ "n_blind": 6,
+ "n_blind_hold": 5,
+ "tables": {
+  "answers": {
+   "columns": [
+    "Question",
+    "Answer"
+   ],
+   "rows": [
+    {
+     "Question": "Take profit, stop loss, maximum holding period",
+     "Answer": "+15%, -8%, 10 trading days (checked on each close)"
+    },
+    {
+     "Question": "1-2. Chosen signal",
+     "Answer": "TQQQ on 2025-01-10 (table and figure below)"
+    },
+    {
+     "Question": "3. Total return, 2025",
+     "Answer": "-4.33% ($956.65 from $1,000)"
+    },
+    {
+     "Question": "4. Monthly Sharpe ratio",
+     "Answer": "-0.240 (course form); -0.230 with the sample sd; -0.447 over the T-bill"
+    },
+    {
+     "Question": "5. Expected monthly return",
+     "Answer": "-0.36% (standard error 0.45%)"
+    },
+    {
+     "Question": "6. Standard deviation of daily returns",
+     "Answer": "0.61%"
+    },
+    {
+     "Question": "7. P(monthly loss > 10%)",
+     "Answer": "0 of 168 months in 2011-2024; 0.00% by 21-day blocks of 2025"
+    }
+   ]
+  },
+  "signal_window": {
+   "columns": [
+    "Date",
+    "Day",
+    "Close",
+    "SMA5",
+    "SMA9",
+    "SMA5 - SMA9"
+   ],
+   "rows": [
+    {
+     "Date": "2025-01-06",
+     "Day": "-3",
+     "Close": "42.605",
+     "SMA5": "40.663",
+     "SMA9": "41.836",
+     "SMA5 - SMA9": "-1.173"
+    },
+    {
+     "Date": "2025-01-07",
+     "Day": "-2",
+     "Close": "40.310",
+     "SMA5": "40.599",
+     "SMA9": "41.589",
+     "SMA5 - SMA9": "-0.990"
+    },
+    {
+     "Date": "2025-01-08",
+     "Day": "-1",
+     "Close": "40.340",
+     "SMA5": "40.754",
+     "SMA9": "41.158",
+     "SMA5 - SMA9": "-0.404"
+    },
+    {
+     "Date": "2025-01-10",
+     "Day": "+0",
+     "Close": "38.415",
+     "SMA5": "40.574",
+     "SMA9": "40.523",
+     "SMA5 - SMA9": "+0.051"
+    },
+    {
+     "Date": "2025-01-13",
+     "Day": "+1",
+     "Close": "38.015",
+     "SMA5": "39.937",
+     "SMA9": "40.044",
+     "SMA5 - SMA9": "-0.107"
+    },
+    {
+     "Date": "2025-01-14",
+     "Day": "+2",
+     "Close": "37.880",
+     "SMA5": "38.992",
+     "SMA9": "39.738",
+     "SMA5 - SMA9": "-0.746"
+    },
+    {
+     "Date": "2025-01-15",
+     "Day": "+3",
+     "Close": "40.440",
+     "SMA5": "39.018",
+     "SMA9": "39.836",
+     "SMA5 - SMA9": "-0.818"
+    }
+   ]
+  },
+  "by_ticker": {
+   "columns": [
+    "Fund",
+    "Trades",
+    "Total P&L",
+    "Win rate",
+    "Mean return per trade",
+    "Take profits"
+   ],
+   "rows": [
+    {
+     "Fund": "TQQQ",
+     "Trades": 15,
+     "Total P&L": "+$20.06",
+     "Win rate": "53%",
+     "Mean return per trade": "+0.7%",
+     "Take profits": 1
+    },
+    {
+     "Fund": "SQQQ",
+     "Trades": 15,
+     "Total P&L": "-$63.40",
+     "Win rate": "20%",
+     "Mean return per trade": "-2.1%",
+     "Take profits": 2
+    }
+   ]
+  },
+  "tail": {
+   "columns": [
+    "Method",
+    "P(month < -10%)",
+    "Note"
+   ],
+   "rows": [
+    {
+     "Method": "2025's 12 months",
+     "P(month < -10%)": "0 of 12",
+     "Note": "worst month -3.5%"
+    },
+    {
+     "Method": "Normal fit to 2025's months",
+     "P(month < -10%)": "2.9e-10",
+     "Note": "monthly sd 1.56%"
+    },
+    {
+     "Method": "i.i.d. bootstrap of 2025's days",
+     "P(month < -10%)": "0.0001",
+     "Note": "implied monthly sd 2.76%; 20,000 draws"
+    },
+    {
+     "Method": "21-day blocks of 2025's days",
+     "P(month < -10%)": "0.0000",
+     "Note": "monthly sd 2.03%; worst 21 days -3.7%"
+    },
+    {
+     "Method": "The rule's months, 2011-2024",
+     "P(month < -10%)": "0 of 168",
+     "Note": "worst month -7.6% (2016-02)"
+    }
+   ]
+  },
+  "baselines": {
+   "columns": [
+    "Strategy, 2025",
+    "Ending value",
+    "Return"
+   ],
+   "rows": [
+    {
+     "Strategy, 2025": "The rule, exits on the close",
+     "Ending value": "$956.65",
+     "Return": "-4.3%"
+    },
+    {
+     "Strategy, 2025": "The rule, exits on the day's high and low",
+     "Ending value": "$949.15",
+     "Return": "-5.1%"
+    },
+    {
+     "Strategy, 2025": "The rule, idle cash in T-bills",
+     "Ending value": "$991.09",
+     "Return": "-0.9%"
+    },
+    {
+     "Strategy, 2025": "$1,000 in T-bills",
+     "Ending value": "$1,041.15",
+     "Return": "+4.1%"
+    },
+    {
+     "Strategy, 2025": "QQQ held",
+     "Ending value": "$1,194.46",
+     "Return": "+19.4%"
+    },
+    {
+     "Strategy, 2025": "TQQQ held",
+     "Ending value": "$1,309.16",
+     "Return": "+30.9%"
+    },
+    {
+     "Strategy, 2025": "SQQQ held",
+     "Ending value": "$448.01",
+     "Return": "-55.2%"
+    },
+    {
+     "Strategy, 2025": "Random entries, median of 5,000",
+     "Ending value": "$977.84",
+     "Return": "-2.2%"
+    }
+   ]
+  },
+  "history": {
+   "columns": [
+    "Year",
+    "The rule",
+    "QQQ held",
+    "T-bills",
+    "Trades",
+    "Worst month"
+   ],
+   "rows": [
+    {
+     "Year": "2011",
+     "The rule": "-8.5%",
+     "QQQ held": "+1.6%",
+     "T-bills": "+0.1%",
+     "Trades": 35,
+     "Worst month": "-3.7%"
+    },
+    {
+     "Year": "2012",
+     "The rule": "-13.3%",
+     "QQQ held": "+14.4%",
+     "T-bills": "+0.1%",
+     "Trades": 29,
+     "Worst month": "-7.1%"
+    },
+    {
+     "Year": "2013",
+     "The rule": "-3.2%",
+     "QQQ held": "+31.8%",
+     "T-bills": "+0.1%",
+     "Trades": 37,
+     "Worst month": "-4.3%"
+    },
+    {
+     "Year": "2014",
+     "The rule": "-2.6%",
+     "QQQ held": "+17.9%",
+     "T-bills": "+0.0%",
+     "Trades": 28,
+     "Worst month": "-4.0%"
+    },
+    {
+     "Year": "2015",
+     "The rule": "-8.2%",
+     "QQQ held": "+7.8%",
+     "T-bills": "+0.1%",
+     "Trades": 36,
+     "Worst month": "-4.0%"
+    },
+    {
+     "Year": "2016",
+     "The rule": "-2.1%",
+     "QQQ held": "+8.3%",
+     "T-bills": "+0.3%",
+     "Trades": 28,
+     "Worst month": "-7.6%"
+    },
+    {
+     "Year": "2017",
+     "The rule": "-5.7%",
+     "QQQ held": "+30.6%",
+     "T-bills": "+0.9%",
+     "Trades": 29,
+     "Worst month": "-1.3%"
+    },
+    {
+     "Year": "2018",
+     "The rule": "-6.1%",
+     "QQQ held": "-1.5%",
+     "T-bills": "+1.9%",
+     "Trades": 30,
+     "Worst month": "-4.8%"
+    },
+    {
+     "Year": "2019",
+     "The rule": "+8.2%",
+     "QQQ held": "+40.8%",
+     "T-bills": "+2.1%",
+     "Trades": 30,
+     "Worst month": "-1.0%"
+    },
+    {
+     "Year": "2020",
+     "The rule": "+11.2%",
+     "QQQ held": "+46.3%",
+     "T-bills": "+0.4%",
+     "Trades": 33,
+     "Worst month": "-3.2%"
+    },
+    {
+     "Year": "2021",
+     "The rule": "-3.2%",
+     "QQQ held": "+26.3%",
+     "T-bills": "+0.0%",
+     "Trades": 27,
+     "Worst month": "-4.4%"
+    },
+    {
+     "Year": "2022",
+     "The rule": "+9.8%",
+     "QQQ held": "-33.3%",
+     "T-bills": "+2.0%",
+     "Trades": 31,
+     "Worst month": "-3.9%"
+    },
+    {
+     "Year": "2023",
+     "The rule": "+18.9%",
+     "QQQ held": "+52.4%",
+     "T-bills": "+5.2%",
+     "Trades": 27,
+     "Worst month": "-1.5%"
+    },
+    {
+     "Year": "2024",
+     "The rule": "+0.5%",
+     "QQQ held": "+26.0%",
+     "T-bills": "+5.1%",
+     "Trades": 33,
+     "Worst month": "-3.8%"
+    }
+   ]
+  },
+  "grid_top": {
+   "columns": [
+    "Take profit",
+    "Stop loss",
+    "Max hold",
+    "Mean year 2011-2024",
+    "2025"
+   ],
+   "rows": [
+    {
+     "Take profit": "+15%",
+     "Stop loss": "-20%",
+     "Max hold": 20,
+     "Mean year 2011-2024": "+2.2%",
+     "2025": "+3.0%"
+    },
+    {
+     "Take profit": "+10%",
+     "Stop loss": "-20%",
+     "Max hold": 20,
+     "Mean year 2011-2024": "+2.0%",
+     "2025": "+8.2%"
+    },
+    {
+     "Take profit": "+15%",
+     "Stop loss": "-12%",
+     "Max hold": 20,
+     "Mean year 2011-2024": "+2.0%",
+     "2025": "+8.9%"
+    },
+    {
+     "Take profit": "+10%",
+     "Stop loss": "-12%",
+     "Max hold": 20,
+     "Mean year 2011-2024": "+1.8%",
+     "2025": "+11.0%"
+    },
+    {
+     "Take profit": "+5%",
+     "Stop loss": "-20%",
+     "Max hold": 5,
+     "Mean year 2011-2024": "+1.6%",
+     "2025": "+8.8%"
+    },
+    {
+     "Take profit": "+15%",
+     "Stop loss": "-8%",
+     "Max hold": 10,
+     "Mean year 2011-2024": "-0.3%",
+     "2025": "-4.3%"
+    }
+   ]
+  },
+  "claims": {
+   "columns": [
+    "Claim",
+    "Blind?",
+    "Result",
+    "Holds?"
+   ],
+   "rows": [
+    {
+     "Claim": "in the first version's chosen instance (TQQQ, 2025-01-10), SMA5 is back below SMA9 on the next trading day",
+     "Blind?": "no (seen in the first version)",
+     "Result": "gap +0.051 on the day, -0.107 the next",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the SQQQ trades lose money in total in 2025 and the TQQQ trades make money",
+     "Blind?": "no (seen in the first version)",
+     "Result": "SQQQ -$63.40, TQQQ +$20.06",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the rule ends 2025 below $1,000 held in T-bills",
+     "Blind?": "yes",
+     "Result": "$956.65 against $1,041.15",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the 95% confidence interval of the monthly Sharpe ratio (course form) includes zero",
+     "Blind?": "no (seen in the first version)",
+     "Result": "Sharpe -0.24, 95% CI -0.81 to 0.33",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the rule's 2025 ending value lies between the 5th and 95th percentiles of the random-entry baseline",
+     "Blind?": "yes",
+     "Result": "$956.65 against a 5-95% band of $811.60 to $1,159.43",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "over 2011-2024, fewer than 1% of the rule's months lose more than 10%",
+     "Blind?": "yes",
+     "Result": "0 of 168 months",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the rule's calendar-year return is below buy-and-hold QQQ's in at least 10 of the 14 years 2011-2024",
+     "Blind?": "yes",
+     "Result": "13 of 14 years",
+     "Holds?": "yes"
+    },
+    {
+     "Claim": "the exits chosen on 2011-2024 do not give a higher 2025 return than the first version's 15% / -8% / 10 days",
+     "Blind?": "yes",
+     "Result": "tuned +3.0% against -4.3%",
+     "Holds?": "no"
+    },
+    {
+     "Claim": "checking the exits against the day's high and low changes the 2025 return by less than 2 percentage points",
+     "Blind?": "yes",
+     "Result": "-0.75 percentage points",
+     "Holds?": "yes"
+    }
+   ]
+  }
+ },
+ "run_seconds": 2.3
+}
