@@ -10,6 +10,7 @@ the live numbers equal the stored ones.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -545,11 +546,34 @@ through wider stops, and even the best of them earns less than cash in 2025.""")
 ]
 
 
+CURRENCY = re.compile(r"(?<![\\$])\$(?=\d[\d,]*(?:\.\d+)?(?![\d\\^_{}]))")
+
+
+def escape_dollars(md: str) -> str:
+    """Write "$5" as "\\$5" so Jupyter and GitHub do not read two amounts as one formula.
+
+    Code and any paragraph with real math (a backslash, ^, _ or braces between dollar signs)
+    are left as they are.
+    """
+    chunks = re.split(r"(```.*?```)", md, flags=re.S)
+    for i, chunk in enumerate(chunks):
+        if chunk.startswith("```"):
+            continue
+        paras = re.split(r"(\n\s*\n)", chunk)
+        for j, para in enumerate(paras):
+            if re.search(r"\$[^$\n]*[\\^_{}][^$\n]*\$", re.sub(r"`[^`\n]*`", "", para)):
+                continue
+            bits = re.split(r"(`[^`\n]*`)", para)
+            paras[j] = "".join(b if b.startswith("`") else CURRENCY.sub(r"\\$", b) for b in bits)
+        chunks[i] = "".join(paras)
+    return "".join(chunks)
+
+
 def build(ctx: dict) -> nbf.NotebookNode:
     cells = []
     for kind, text in CELLS:
         if kind == "md":
-            cells.append(nbf.v4.new_markdown_cell(render_text(text, ctx)))
+            cells.append(nbf.v4.new_markdown_cell(escape_dollars(render_text(text, ctx))))
         else:
             cells.append(nbf.v4.new_code_cell(text))
     nb = nbf.v4.new_notebook(cells=cells)
